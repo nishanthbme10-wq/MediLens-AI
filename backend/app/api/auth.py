@@ -109,7 +109,10 @@ def login(data: LoginRequest):
 
     except HTTPException:
         raise
-    except Exception:
+
+    except Exception as e:
+        print(f"LOGIN ERROR: {type(e).__name__}: {str(e)}")
+
         raise HTTPException(
             status_code=401,
             detail="Login failed. Check your email and password."
