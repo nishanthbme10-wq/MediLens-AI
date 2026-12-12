@@ -7,3 +7,4 @@ python-multipart
 pymupdf
 pandas
 plotly
+pypdf==7.2.0
