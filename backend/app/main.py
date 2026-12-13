@@ -43,14 +43,10 @@ app.include_router(reports_router)
 app.include_router(interpretation_router)
 
 
-@app.get("/")
-def home():
-    return {
-        "message": "Welcome to MediLens AI",
-        "version": settings.APP_VERSION,
-        "status": "running"
-    }
 
+@app.get("/", include_in_schema=False)
+def serve_frontend():
+    return FileResponse(STATIC_DIR / "index.html")
 
 @app.get("/health")
 def health_check():
@@ -88,3 +84,20 @@ def supabase_health():
             status_code=503,
             detail="Unable to reach Supabase"
         )
+
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from pathlib import Path
+
+STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+
+app.mount(
+    "/assets",
+    StaticFiles(directory=STATIC_DIR / "assets"),
+    name="assets"
+)
+
+@app.get("/", include_in_schema=False)
+def serve_frontend():
+    return FileResponse(STATIC_DIR / "index.html")
+
